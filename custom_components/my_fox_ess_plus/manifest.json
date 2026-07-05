@@ -1,0 +1,11 @@
+{
+  "domain": "my_fox_ess_plus",
+  "name": "MyFoxEss+",
+  "version": "0.1.0",
+  "documentation": "https://github.com/bhagya237/ha-foxess-cloud",
+  "codeowners": ["@bhagya237"],
+  "config_flow": true,
+  "requirements": ["pydantic>=2.7.0"],
+  "iot_class": "cloud_polling",
+  "integration_type": "service"
+}

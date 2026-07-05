@@ -1,10 +1,10 @@
 # Agent Instructions
 
-- Scope: this is a Home Assistant custom component for FoxESS Cloud; all integration code lives in `custom_components/foxess_cloud/`. Keep README/AGENTS at the repo root up to date when behavior changes.
+- Scope: this is a Home Assistant custom component (MyFoxEss+) for FoxESS Cloud; all integration code lives in `custom_components/my_fox_ess_plus/`. Keep README/AGENTS at the repo root up to date when behavior changes.
 - Project layout:
-  - `custom_components/foxess_cloud/` – Home Assistant integration code.
-  - `custom_components/foxess_cloud/api_client/` – FoxESS Cloud HTTP client and Pydantic models.
-  - `custom_components/foxess_cloud/profiles/` – device series profiles (series-specific entities and variable mapping).
+  - `custom_components/my_fox_ess_plus/` – Home Assistant integration code.
+  - `custom_components/my_fox_ess_plus/api_client/` – FoxESS Cloud HTTP client and Pydantic models.
+  - `custom_components/my_fox_ess_plus/profiles/` – device series profiles (series-specific entities and variable mapping).
   - `AGENTS.md` – contributor instructions and integration guidelines.
 - Home Assistant patterns: async only, config-flow required, unique IDs on entities, runtime data stored on the config entry, and coordinators for polling. Strings belong in `strings.json` and `translations/`; services in `services.yaml`; update `PLATFORMS` when adding entities.
 - Development notes:
@@ -16,7 +16,7 @@
   - Use `uv` for dependencies. `uv sync` to create the virtual env.
   - Lint with ruff: `uv run ruff check .` (CI runs this).
   - Typecheck with pyright: `uv run pyright` (CI runs this).
-  - CLI: run with `PYTHONPATH=custom_components/foxess_cloud uv run python -m api_client.__main__ --help` (keeps Home Assistant imports out). Example: `PYTHONPATH=custom_components/foxess_cloud uv run python -m api_client.__main__ --api-key YOUR_KEY list-inverters`.
+  - CLI: run with `PYTHONPATH=custom_components/my_fox_ess_plus uv run python -m api_client.__main__ --help` (keeps Home Assistant imports out). Example: `PYTHONPATH=custom_components/my_fox_ess_plus uv run python -m api_client.__main__ --api-key YOUR_KEY list-inverters`.
 - API client rules: all FoxESS HTTP calls stay in `api_client/` behind typed methods/models. Add/extend Pydantic models (alias API field names, ignore extras), normalize inputs before calling, and keep optional fields out of payloads (`model_dump(by_alias=True, exclude_none=True)`). Respect throttling defaults and keep headers (`Token`, `Signature`, `Timestamp`, `Lang`, `Timezone`, `User-Agent`, `Connection`, `Content-Type`) intact.
 - Scheduler and settings: use `SchedulerGroup`/`SchedulerSetRequest` for schedules and `SettingItem`/`SettingWriteResult` for device settings. Staging state lives on the scheduler coordinator; keep HA-facing code unaware of raw payload shapes. Service `set_schedule` must validate payloads and refresh coordinators after writes.
 - Scheduler service payloads: accept only `groups` (list, may be empty to clear schedules); always overwrite inverter schedules after write.

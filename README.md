@@ -1,4 +1,4 @@
-# FoxESS Cloud for Home Assistant
+# MyFoxEss+ for Home Assistant
 
 Home Assistant integration for FoxESS Cloud. It reads inverter and battery telemetry and lets you apply device settings and schedules over the cloud, without needing Modbus wiring.
 
@@ -31,7 +31,7 @@ If you're switching electricity retailers, [join GloBird Energy using my referra
 - Supports multiple inverter series with different realtime variable sets (e.g. KH and H3), including H3 per-phase (R/S/T) telemetry when available.
 - Scheduler control: staging entities (select/number/time/button/switch) to adjust work mode and times, with binary sensors for scheduler enabled/dirty state when supported.
 - Device settings: numbers for export limit and battery SoC ranges.
-- Integration service `foxess_cloud.set_schedule` to push scheduler groups to the inverter; overwrites existing schedules.
+- Integration service `my_fox_ess_plus.set_schedule` to push scheduler groups to the inverter; overwrites existing schedules.
 
 ## Requirements
 - FoxESS Cloud account with an API key.
@@ -39,15 +39,15 @@ If you're switching electricity retailers, [join GloBird Energy using my referra
 ## Installation
 ### HACS (recommended)
 1. In HACS → Integrations, add this repository as a Custom Repository (type: Integration).
-2. Install **FoxESS Cloud**.
+2. Install **MyFoxEss+**.
 3. Restart Home Assistant.
 
 ### Manual
-1. Copy `custom_components/foxess_cloud` into your Home Assistant `config/custom_components/` directory.
+1. Copy `custom_components/my_fox_ess_plus` into your Home Assistant `config/custom_components/` directory.
 2. Restart Home Assistant.
 
 ## Setup
-1. Go to **Settings → Devices & Services → Add Integration → FoxESS Cloud**.
+1. Go to **Settings → Devices & Services → Add Integration → MyFoxEss+**.
 2. Enter your API key; the config flow will scan your account and list available inverters—pick one from the dropdown (no serial number lookup needed).
 3. (Optional) Open the integration **Options** to change the real-time update interval (1–60 minutes, default 5).
    - FoxESS Cloud rate limit is 1,440 API calls per day (~1 call/min). Keep the realtime interval at 1 minute or higher to stay under the limit; use longer intervals if other apps (e.g., Amber, Octopus Energy) are also using your API key.
@@ -56,7 +56,7 @@ If you're switching electricity retailers, [join GloBird Energy using my referra
 - Sensors cover PV string voltage/current/power, grid measurements, battery state of charge/temperature/power, load/generation/feed-in totals, and diagnostic helpers. For 3‑phase inverters (e.g. H3 series), additional per‑phase (R/S/T) sensors are available (disabled by default).
 - Binary sensors report scheduler enabled/dirty status (if supported), battery presence, and current fault state.
 - Select/number/time/button/switch entities stage scheduler parameters before sending them.
-- Service `foxess_cloud.set_schedule` writes scheduler groups to the inverter. Payload example (two groups):
+- Service `my_fox_ess_plus.set_schedule` writes scheduler groups to the inverter. Payload example (two groups):
   ```yaml
   device_sn: ABC1234567
   groups:
@@ -94,7 +94,7 @@ If you're switching electricity retailers, [join GloBird Energy using my referra
 
 ## Scheduler
 - UI staging supports a single scheduler slot. Set the desired parameters (work mode, times, SOC/power limits) using the staging entities, then click the **Set Schedule** button entity to send it.
-- The `foxess_cloud.set_schedule` service accepts multiple groups in one call (see example above). When you need more than one slot, call the service with the `groups` list. An empty list clears all schedules.
+- The `my_fox_ess_plus.set_schedule` service accepts multiple groups in one call (see example above). When you need more than one slot, call the service with the `groups` list. An empty list clears all schedules.
 - Warning: writing a schedule from Home Assistant overwrites all schedules on the inverter (including when sending an empty list).
 - Example entities view:
 
@@ -102,6 +102,6 @@ If you're switching electricity retailers, [join GloBird Energy using my referra
 
 ## Developing / API client CLI
 - Install deps with `uv sync`.
-- List available CLI commands: `PYTHONPATH=custom_components/foxess_cloud uv run python -m api_client.__main__ --help`.
-- Example: list inverters with `PYTHONPATH=custom_components/foxess_cloud uv run python -m api_client.__main__ --api-key YOUR_KEY list-inverters`.
+- List available CLI commands: `PYTHONPATH=custom_components/my_fox_ess_plus uv run python -m api_client.__main__ --help`.
+- Example: list inverters with `PYTHONPATH=custom_components/my_fox_ess_plus uv run python -m api_client.__main__ --api-key YOUR_KEY list-inverters`.
 - The CLI runs outside Home Assistant for quick FoxESS Cloud API checks (settings, realtime, scheduler).
