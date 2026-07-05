@@ -1,4 +1,4 @@
-"""Constants for the FoxESS Cloud integration."""
+"""Constants for the MyFoxEss+ integration."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Final
 from homeassistant.const import Platform
 
 
-DOMAIN: Final = "foxess_cloud"
+DOMAIN: Final = "my_fox_ess_plus"
 PLATFORMS: Final = [
     Platform.SENSOR,
     Platform.BINARY_SENSOR,

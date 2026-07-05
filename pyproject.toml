@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Home Assistant FoxESS Cloud custom component and CLI tools"
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [{ name = "Nick Whyte" }]
+authors = [{ name = "bhagya237" }]
 requires-python = ">=3.12"
 dependencies = [
   "aiohttp>=3.9.0",
@@ -33,4 +33,4 @@ reportArgumentType = "none"
 reportReturnType = "none"
 venvPath = "."
 venv = ".venv"
-include = ["custom_components/foxess_cloud"]
+include = ["custom_components/my_fox_ess_plus"]

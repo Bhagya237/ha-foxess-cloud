@@ -1,6 +1,6 @@
 {
   "config": {
-    "flow_title": "FoxESS Cloud",
+    "flow_title": "MyFoxEss+",
     "step": {
       "user": {
         "title": "Connect to FoxESS Cloud",
@@ -31,7 +31,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "FoxESS Cloud options",
+        "title": "MyFoxEss+ options",
         "description": "FoxESS Cloud allows up to 1,440 API calls per day (about one call per minute). Choose how often to refresh realtime inverter data. Minimum is 1 minute to stay under the limit; default is 5 minutes.",
         "data": {
           "realtime_update_interval": "Realtime update interval (minutes)"

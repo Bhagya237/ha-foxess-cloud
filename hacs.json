@@ -1,7 +1,7 @@
 {
-  "name": "FoxESS Cloud",
+  "name": "MyFoxEss+",
   "content_in_root": false,
-  "domains": ["foxess_cloud"],
+  "domains": ["my_fox_ess_plus"],
   "country": ["*"],
   "render_readme": true
 }
